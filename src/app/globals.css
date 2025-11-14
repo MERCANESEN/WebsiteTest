@@ -1,26 +1,46 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root { --radius: 16px; }
+html, body { height: 100%; }
+body { background: #102435; color: white; }
+
+.btn-primary { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  border-radius: 0.75rem; 
+  background: #B6F500; 
+  padding: 0.75rem 1.25rem; 
+  font-weight: 600; 
+  color: #102435; 
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+.btn-ghost { 
+  display: inline-flex; 
+  align-items: center; 
+  gap: 0.5rem; 
+  border-radius: 0.75rem; 
+  border: 1px solid rgba(255,255,255,0.2); 
+  padding: 0.75rem 1.25rem; 
+  font-weight: 600; 
+  transition: background 0.2s;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+.card { 
+  border-radius: 1rem; 
+  background: rgba(255,255,255,0.05); 
+  backdrop-filter: blur(10px); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15); 
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.025em; }
+@media (min-width: 768px) { .h1 { font-size: 3.75rem; } }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.h2 { font-size: 1.5rem; font-weight: 700; }
+@media (min-width: 768px) { .h2 { font-size: 1.875rem; } }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+.muted { color: rgba(255,255,255,0.7); }
